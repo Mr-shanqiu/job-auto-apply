@@ -1,6 +1,6 @@
 ---
 name: job-auto-apply
-description: 在 BOSS直聘 上按用户给定条件自动筛选岗位、逐个核对 JD、按公司去重后打招呼投递，并保持人类操作节奏防风控。当用户说"帮我投简历""自动打招呼""批量投递""按条件筛选岗位并投"等时使用。要求用户已在 ego-browser 中登录 BOSS直聘。目前仅支持 BOSS直聘。
+description: 在 BOSS直聘 上按用户给定条件自动筛选岗位、逐个核对 JD、按公司去重后打招呼投递，并保持人类操作节奏防风控。当用户说"帮我投简历""自动打招呼""批量投递""按条件筛选岗位并投"等时使用。依赖 ego-browser（ego lite），缺失时本 skill 会先引导安装；需在 ego-browser 中登录 BOSS直聘。目前仅支持 BOSS直聘。
 metadata:
   version: "1.0.0"
   date: "2026-12-17"
@@ -18,6 +18,24 @@ metadata:
 > 4. 涉及个人简历、手机号等隐私，只在用户本机、本账号内使用，不要上传或外传。
 
 > 📌 **目前仅支持 BOSS直聘**（猎聘等暂不支持）。
+
+## 第 -1 步（环境准备，最先做）：检测 ego-browser，没有就引导安装
+
+本 skill 依赖 `ego-browser`（由 ego lite 应用提供的命令行）。**开始前先检测**，不要假设用户已装好：
+
+1. **检测是否已安装**：
+   ```bash
+   command -v ego-browser || { export PATH="$HOME/.local/bin:$PATH"; command -v ego-browser; }
+   ```
+2. **已安装** → 先跑 `ego-browser skill` 确认可用，再继续。
+3. **未安装** → **停下来引导用户安装**（不要假装能跑）：
+   - 官网：https://lite.ego.app/
+   - **macOS**：从官网下载安装 ego lite 应用（或若本机已有 ego-browser skill，可运行其 `scripts/install.sh`）；首次打开完成 onboarding——它会把 `ego-browser` 加到 PATH（通常在 `~/.local/bin`）。
+   - **Windows**：从官网下载安装应用，完成 onboarding。
+   - **装好后验证**：`command -v ego-browser` 能输出路径；再 `ego-browser nodejs` 能打印 `ego-browser ready` 即就绪。
+   - **等用户确认装好后再继续**；若仍找不到，把 `~/.local/bin` 加进 PATH 重试。
+
+> 详细安装/排障见 `references/install.md`。
 
 ## 第 0 步（开场必做）：先把条件问清楚，再动手
 
