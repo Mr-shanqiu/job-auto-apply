@@ -27,6 +27,8 @@ git clone <this-repo> ~/.agents/skills/job-auto-apply
 前置：已安装并登录 `ego-browser`，且在 ego-browser 里登录了 BOSS直聘。
 
 ## 🚀 使用
+**首次使用，agent 会先问你一组条件**（城市、岗位方向、薪资下限、打招呼话术、目标数量等），问全并跟你复述确认后，才开始筛选——不会替你臆断。问卷见 [examples/onboarding.md](examples/onboarding.md)。
+
 对 agent 说"帮我投简历"，并提供参数：
 - 城市、岗位关键词/方向（可含别名：需求分析师、业务分析师、类FDE、客户成功等）
 - 薪资下限、行业偏好/排除、通勤约束、活跃度要求
