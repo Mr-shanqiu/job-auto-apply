@@ -7,7 +7,7 @@ labels: bug
 
 ## 环境
 - 操作系统：
-- ego-browser / DSH 版本：
+- ego-browser 版本：
 - BOSS直聘账号状态（正常 / 被限流 / 验证码）：
 
 ## 复现步骤
