@@ -42,6 +42,10 @@ dedup:
   same_company_once: true       # 同公司只投一次
   skip_if_button: 继续沟通      # 命中即跳过
 
+custom: |
+  # 自定义要求：用自然语言直接写，agent 会自行分析如何落实到筛选/排序。
+  # 示例（可删）：只要双休；优先近 7 天发布；排除外包、驻场、短期；优先已上市或 B 轮以上。
+
 mode:
   dry_run_first: true  # 先出候选清单给用户确认，再投
 ```
