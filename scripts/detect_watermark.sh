@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
-# detect_canary.sh —— 检测本项目金丝雀标记，用于发现 / 取证未授权复制
+# detect_watermark.sh —— 扫描未授权复制水印（需设置 WATERMARK_ID 环境变量）
 # 用法:
-#   ./scripts/detect_canary.sh            # 扫描当前目录
-#   ./scripts/detect_canary.sh <目录>     # 扫描指定目录/文件
+#   WATERMARK_ID=<你的水印ID> ./scripts/detect_watermark.sh [目录]
 set -euo pipefail
 
-TOKEN="CANARY-JOBAPPLY-b82a4552066b-BOSS-20261217"
+TOKEN="${WATERMARK_ID:-}"
 targets=("$@"); [ ${#targets[@]} -eq 0 ] && targets=(".")
 
-echo "== 1) 显式金丝雀标记 =="
-echo "   token: $TOKEN"
-if grep -rIn -- "$TOKEN" "${targets[@]}" 2>/dev/null | head -20; then
-  echo "   >> 找到显式标记（本项目自身应包含，正常）"
+echo "== 1) 显式标记 =="
+if [ -z "$TOKEN" ]; then
+  echo "   未设置 WATERMARK_ID 环境变量，跳过显式标记检测（仅做零宽水印扫描）。"
+  echo "   用法: WATERMARK_ID=<你的水印ID> $0 [目录]"
 else
-  echo "   >> 未找到显式标记"
+  if grep -rIn -- "$TOKEN" "${targets[@]}" 2>/dev/null | head -20; then
+    echo "   >> 找到显式标记"
+  else
+    echo "   >> 未找到显式标记"
+  fi
 fi
 
 echo
@@ -28,7 +31,8 @@ for t in sys.argv[1:]:
     elif os.path.isdir(t):
         for root, _, files in os.walk(t):
             for fn in files:
-                if fn in ('.git',): continue
+                if fn == '.git':
+                    continue
                 paths.append(os.path.join(root, fn))
 for p in paths:
     try:
@@ -44,5 +48,4 @@ if not found:
 PY
 
 echo
-echo "提示：若在他人仓库 / 付费产品中发现上述任一标记，"
-echo "      说明其未经授权复制了本项目，请到本仓库提 issue 并附链接。"
+echo "提示：若在他人仓库 / 付费产品中发现上述任一标记，说明其未经授权复制了本项目。"

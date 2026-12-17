@@ -2,25 +2,24 @@ job-auto-apply · NonCommercial License 1.0
 （非商业许可 1.0）
 
 Copyright (c) 2026 Mr-shanqiu
-Canary: CANARY-JOBAPPLY-b82a4552066b-BOSS-20261217
 
 本许可授予你以下权利，前提是你遵守全部条款：
 
 1. 允许（Permitted）
    1.1 查看、学习、下载本项目的源代码与文档。
    1.2 在**个人、非商业**场景下使用、修改本项目，包括用于你本人的求职投递。
-   1.3 复制、分发本项目或其修改版，前提是：保留本许可证全文、保留原作者署名、**保留并不得删除任何金丝雀（canary）标记**，且分发对象同样仅限非商业用途。
+   1.3 复制、分发本项目或其修改版，前提是：保留本许可证全文、保留原作者署名、**保留并不得删除任何防盗水印**，且分发对象同样仅限非商业用途。
 
 2. 禁止（Prohibited）
    2.1 **任何商业用途**，包括但不限于：销售本项目或其修改版、作为付费软件/服务提供、嵌入付费产品、用于代运营/代投等收费服务、以本项目引流变现。
-   2.2 删除、篡改、隐藏任何金丝雀标记、作者署名或本许可证。
+   2.2 删除、篡改、隐藏任何防盗水印、作者署名或本许可证。
    2.3 用于批量养号、虚假账号、黑产或任何违反招聘平台用户协议及法律法规的用途。
 
 3. 免责（Disclaimer）
    本项目按"现状"提供，不附带任何明示或暗示担保。因使用本项目（包括账号被封、数据丢失、违反平台协议等）造成的任何后果，作者不承担任何责任，风险由使用者自负。
 
 4. 违约（Enforcement）
-   任何违反第 2 条的使用均构成侵权。作者保留追究法律责任、并要求停止侵权与赔偿的权利。金丝雀标记用于识别未授权的复制与盗用。
+   任何违反第 2 条的使用均构成侵权。作者保留追究法律责任、并要求停止侵权与赔偿的权利。防盗水印用于识别未授权的复制与盗用。
 
 5. 关于"商业用途"的界定
    如你不确定你的用途是否属于商业用途，请先联系作者获得书面授权。
@@ -29,7 +28,7 @@ Canary: CANARY-JOBAPPLY-b82a4552066b-BOSS-20261217
 
 English summary: This is a NONCOMMERCIAL license. You may use, modify and share
 this project for personal, non-commercial purposes only, provided you keep this
-license, the author attribution, and all canary markers intact. Any commercial
+license, the author attribution, and all anti-copy watermarks intact. Any commercial
 use, resale, or paid service based on this project is strictly prohibited.
 Provided "as is", without warranty; the author is not liable for any damages or
 account bans. Violations constitute infringement.

@@ -52,7 +52,7 @@ skill 会**先把筛选结果整理成清单交给你确认，你确认后才真
 
 ## 🧰 附带的脚本与文档
 - `scripts/selfcheck.js` —— **环境自检**：验证 BOSS 关键选择器是否仍然有效（改版后第一时间发现）。`ego-browser nodejs < scripts/selfcheck.js`
-- `scripts/detect_canary.sh` —— 检测金丝雀标记（显式 + 零宽水印），用于发现未授权复制。
+- `scripts/detect_watermark.sh` —— 检测防盗水印（显式 + 零宽水印），用于发现未授权复制。
 - `scripts/stats.py` —— 从 `已投记录.md` 生成投递统计（按天 / 公司 / 薪资区间）。`python3 scripts/stats.py`
 - `examples/rules.example.md` —— **可配置规则库**：必须词/排除词/薪资/限速，把筛选从主观变半客观。
 - `references/troubleshooting.md` —— **故障排查 + 断点续投**（登录失效、验证码、空间回收、发送失败等）。
