@@ -1,6 +1,6 @@
 # job-auto-apply · BOSS直聘 自动筛选投递
 
-一个**通用的 AI agent skill / 操作手册**：核心依赖 [ego-lite（ego-browser）](https://github.com/) 做浏览器自动化，**任何能调用 ego-browser 的 agent（DSH、Claude Code、Cursor、自建 agent……），甚至人**都能使用。按你的求职条件，在 **BOSS直聘** 上自动筛选岗位、**逐个读 JD**、**按公司去重**后发**文字打招呼**投递，并保持**人类操作节奏**防封控。
+一个面向**国内主流 AI agent 宿主 —— 豆包电脑版、WorkBuddy、DSH** 的求职自动化 skill / 操作手册：核心依赖 [ego-lite（ego-browser）](https://github.com/) 做浏览器自动化。按你的求职条件，在 **BOSS直聘** 上自动筛选岗位、**逐个读 JD**、**按公司去重**后发**文字打招呼**投递，并保持**人类操作节奏**防封控。
 
 > ⚠️ **目前仅支持 BOSS直聘**（猎聘等暂不支持）。
 
@@ -18,18 +18,18 @@
 3. 默认慢节奏、限量、遇验证码即停。请勿调快或无人值守狂投。
 4. 简历、手机号等隐私只在本机本账号使用，不要上传外传。
 
-## 📦 安装 / 使用方式（任意 agent 通用）
-**唯一硬性依赖**：`ego-browser`（ego-lite），且已在其中登录 BOSS直聘。
+## 📦 安装 / 使用方式（豆包电脑版 · WorkBuddy · DSH）
+**硬性前提**：所用宿主需满足 ——（1）能把本 `SKILL.md`（连同 `references/`）作为指令/知识交给它的 agent；（2）它的 agent **能执行本地命令来调用 `ego-browser`（ego-lite）**；（3）已在 ego-browser 中登录 BOSS直聘。满足这三点即可运行。
 
-本项目本质是一份 `SKILL.md` 操作手册 + 参考文件 + 脚本，**不绑定特定 agent**：
+本项目本质是一份 `SKILL.md` 操作手册 + 参考文件 + 脚本，不绑定具体 agent：
 
-- **DSH**：`git clone <repo> ~/.agents/skills/job-auto-apply`，会自动发现。
-- **Claude Code / Cursor / 其他 agent**：把 `SKILL.md` 作为指令读入，按 `SKILL.md` + `references/` 执行即可。
-- **人工**：直接照 `references/boss.md` 的步骤和脚本模板操作。
+- **DSH**：`git clone <repo> ~/.agents/skills/job-auto-apply`，会自动发现该 skill。
+- **豆包电脑版 / WorkBuddy**：把 `SKILL.md` 及 `references/` 作为指令交给它，并确保其 agent 能执行 `ego-browser` 命令，然后按 `SKILL.md` 流程操作。
+- **人工 / 其他 agent**：直接照 `references/boss.md` 的步骤操作；其他支持加载 SKILL.md 且能调用 ego-browser 的 agent 同理。
 
 ```bash
 git clone <this-repo>            # 放任意目录
-# 之后让你的 agent 读 SKILL.md 并照做
+# 之后让 agent 读取 SKILL.md 并照做
 ```
 
 ## 🚀 使用
